@@ -41,7 +41,7 @@ async function switchMode(next){
  try{
  loading??=script('three.min.js').then(()=>script('models.js')).then(()=>window.buildGarage(view,models,reduced));
  engine=await loading;
- }catch(err){console.error(err);loading=null;switchMode(false);$('help').hidden=false;$('help').textContent='3D unavailable on this device. Browse the original photos instead.';return}
+ }catch{engine=turntable()}
  }
  if(!mode)return;
  $('controls').hidden=false;$('help').textContent='Drag to rotate · Pinch to zoom · Flick to switch cars. Models are illustrative.';
@@ -160,3 +160,25 @@ $('file').onchange=()=>{
 };
 $('feedback').onsubmit=e=>{e.preventDefault();$('summary').hidden=false;$('summary').textContent=$('stars').value+'\n'+$('notes').value};
 $('review').onclose=()=>{$('feedback').reset();$('file').onchange();$('summary').textContent='';$('summary').hidden=true};
+
+// The same meshes rendered at 15-degree intervals for browsers without WebGL.
+function turntable(){
+ const cvs=document.createElement('canvas'),ctx=cvs.getContext('2d');
+ view.replaceChildren(cvs);cvs.style.cssText='width:100%;height:100%;display:block';
+ let image,angle=0,scale=1,last=0,cool=0;
+ const api={paused:reduced,load(i){
+   image=new Image();image.onload=paint;image.onerror=()=>{if(mode){switchMode(false);$('help').hidden=false;$('help').textContent='360° view unavailable. Check your connection.'}};
+   image.src='angles'+i+'.webp';api.reset();
+ },reset(){angle=0;scale=1;paint()},rotate(dx){angle+=dx/13;cool=performance.now()+2000;paint()},
+ zoom(f){scale=Math.min(2.7,Math.max(.62,scale*f));paint()}};
+ function paint(){
+ if(!image?.naturalWidth||!view.clientWidth)return;
+ const w=view.clientWidth,h=view.clientHeight,p=Math.min(devicePixelRatio,2);
+ cvs.width=w*p;cvs.height=h*p;ctx.scale(p,p);ctx.imageSmoothingQuality='high';
+ const i=((Math.round(angle)%24)+24)%24,sw=Math.min(w,h*1.25)*scale;
+ ctx.drawImage(image,480*(i%6),360*Math.floor(i/6),480,360,(w-sw)/2,h*.48-sw*.375,sw,sw*.75);
+ }
+ new ResizeObserver(paint).observe(view);
+ function spin(t){requestAnimationFrame(spin);if(view.hidden||api.paused||t<cool||t-last<155)return;last=t;angle--;paint()}
+ requestAnimationFrame(spin);return api;
+}
