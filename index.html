@@ -1,102 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ChunoBox | Luma Table Lamp Demo</title>
-<meta name="description" content="Explore the ChunoBox demo. See the Luma Table Lamp by day and night, view its features and try a WhatsApp message preview. Orders are closed.">
-<link rel="canonical" href="https://chunobox.github.io/">
-<link rel="icon" type="image/webp" href="logo.webp">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ChunoBox">
-<meta property="og:title" content="ChunoBox | Luma Table Lamp Demo">
-<meta property="og:url" content="https://chunobox.github.io/">
-<meta property="og:description" content="Explore the ChunoBox demo. See the Luma Table Lamp by day and night, view its features and try a WhatsApp message preview. Orders are closed.">
-<meta property="og:image" content="https://chunobox.github.io/night.webp">
-<meta property="og:image:alt" content="The orange Luma Table Lamp glowing on a wooden nightstand">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "ChunoBox",
-  "url": "https://chunobox.github.io/",
-  "logo": "https://chunobox.github.io/logo.webp",
-  "sameAs": [
-    "https://www.instagram.com/chunobox/",
-    "https://www.youtube.com/@ChunoBoxShop"
-  ]
-}
-</script>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<symbol id="brand" viewBox="0 0 140 125"><path fill="#ff6828" stroke="none" d="M0 49 11 35 52 24 Q55 23 58 26 L67 35 19 54 3 52Q0 52 0 49M27 56 67 43 91 60 66 71ZM23 63 63 77V123L23 105ZM69 77 113 60V104L69 123ZM108 57 120 42 134 53 103 63Z"/><path d="M73 36 91 53 130 7" fill="none" stroke="#ff6828" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
-<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></symbol>
-<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></symbol>
-<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-<symbol id="wa" viewBox="0 0 24 24"><path d="M7 20.3 2 22l1.5-5.2A10 10 0 1 1 7 20.3Z"/><path stroke="none" fill="currentColor" d="M7 6.6q-1.8 2 .1 5a15 15 0 0 0 6.4 5.5q4.5 1.5 4.7-2.2l-3.5-1.8-1.6 1.7a11 11 0 0 1-4-4l1.4-1.5L9 6Z"/></symbol>
-</defs>
-</svg>
-<main>
-<section id="top">
-<div class="scene"><img id="dark" fetchpriority="high" alt=""><img id="light" alt=""></div>
-<header>
-<a class="logo" href="#top"><svg><use href="#brand"/></svg>ChunoBox</a>
-<nav><a href="#product">The product</a><a href="#questions">FAQs</a><a href="#connect">Connect</a></nav>
-<div class="actions"><span class="badge" id="status">Demo store</span><button class="bag" aria-label="Review order" data-review><svg><use href="#bag"/></svg><b data-q>1</b></button></div>
-</header>
-<div class="copy">
-<div class="eyebrow"><i></i><span data-name>Luma Table Lamp</span></div>
-<h1><span id="line1">Small lamp.</span><br><em id="line2">Big mood.</em></h1>
-<p id="intro">A cordless glow for slow evenings, late reads and that one bare corner.</p>
-<div class="offer"><button class="buy" data-review><svg><use href="#wa"/></svg><span data-action></span><svg><use href="#arr"/></svg></button><div><strong data-price></strong><small data-price-label></small></div></div>
-<a class="explore" href="#product">Explore details <svg><use href="#arr"/></svg></a>
-</div>
-<div class="sceneControls"><div role="group" aria-label="See the product by day or night"><button id="day" aria-pressed="false"><svg><use href="#sun"/></svg>Day</button><button id="night" aria-pressed="true"><svg><use href="#moon"/></svg>Night</button></div></div>
-</section>
-<div id="benefits">
-<div><svg><use href="#sun"/></svg><span></span></div>
-<div><svg viewBox="0 0 24 24"><rect x="2" y="6" width="18" height="12" rx="3"/><path d="M23 10v4M11 9l-2 3h4l-2 3"/></svg><span></span></div>
-<div><svg viewBox="0 0 24 24"><rect x="1" y="6" width="22" height="12" rx="6"/><path d="M7 12h10"/></svg><span></span></div>
-</div>
-<section id="product">
-<img id="detailPhoto" alt="">
-<div>
-<div class="eyebrow"><i></i>Product details</div>
-<h2 data-name>Luma Table Lamp</h2>
-<p id="details">Tap the shade to cycle through three light levels. Charge via USB-C, then move it from your desk to your bedside. For indoor use.</p>
-<div class="row"><span id="finish"></span><span id="stock">Sample · Orders closed</span></div>
-<div class="row border"><b>Quantity</b><div class="step"><button aria-label="Decrease quantity" data-step="-1">−</button><output data-q>1</output><button aria-label="Increase quantity" data-step="1">+</button></div></div>
-<div class="row"><span>Subtotal</span><strong data-total aria-live="polite"></strong></div>
-<button class="buy" data-review><svg><use href="#wa"/></svg><span data-action></span><svg><use href="#arr"/></svg></button>
-<small data-info></small>
-</div>
-</section>
-<section id="questions">
-<h2>Good to <em>know.</em></h2>
-<div>
-<details><summary>How do I order?</summary><p id="how"></p></details>
-<details><summary>What about delivery?</summary><p id="delivery"></p></details>
-<details><summary>Do I need to pay here?</summary><p>No. You can review your message before opening WhatsApp. Nothing is paid or confirmed on this page.</p></details>
-</div>
-</section>
-</main>
-<footer id="connect"><a class="logo" href="#top"><svg><use href="#brand"/></svg>ChunoBox</a><div><a href="https://www.instagram.com/chunobox/">Instagram</a> &nbsp; · &nbsp; <a href="https://www.youtube.com/@ChunoBoxShop">YouTube</a></div></footer>
-<aside><div><strong data-total></strong><small data-price-label></small></div><button class="buy" data-review><svg><use href="#wa"/></svg><span data-action></span><svg><use href="#arr"/></svg></button></aside>
-<dialog aria-labelledby="orderTitle">
-<div class="row"><b id="orderTitle">Order summary</b><button id="close" aria-label="Close summary">×</button></div>
-<div class="item"><img alt=""><div><b data-name></b><small id="itemDetail"></small></div></div>
-<div class="row border"><b>Quantity</b><div class="step"><button aria-label="Decrease quantity" data-step="-1">−</button><output data-q>1</output><button aria-label="Increase quantity" data-step="1">+</button></div></div>
-<div class="row"><b>Subtotal</b><strong data-total aria-live="polite"></strong></div>
-<div class="eyebrow">WhatsApp message</div>
-<p id="message"></p>
-<small data-info></small>
-<a class="buy" id="send" hidden target="_blank" rel="noopener noreferrer"><svg><use href="#wa"/></svg>Open WhatsApp<svg><use href="#arr"/></svg></a>
-</dialog>
-<script src="product.js"></script>
-<script src="shop.js"></script>
-</body></html>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=viewport content="width=device-width,initial-scale=1"><title>ChunoBox • Toy cars | The Garage</title>
+<style>
+@font-face{font-family:J;src:url(jakarta.woff2);font-weight:200 800}
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#161715;font:500 15px/1.55 J,Arial}header,section,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header,section,footer{padding:18px 6vw}header{height:74px}header b{font-size:24px;letter-spacing:-1.6px}header img{width:46px;vertical-align:middle}button,a,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer;font-weight:800;text-decoration:none}button{background:none;border:0;padding:12px;border-radius:32px;min-height:44px}button:hover,a:hover{opacity:.75}small,summary{font-weight:800}small{font: bold 12px monospace;letter-spacing:1px;text-transform:uppercase}main{display:grid;grid-template-columns:58% 42%;margin:0 3%;border:1px solid #deddd6;border-radius:28px;overflow:hidden;background:white}
+article{background:var(--tone);transition:background .65s;position:relative;overflow:hidden;isolation:isolate;min-height:520px;touch-action:pan-y}article:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 36%,#ffffff55,transparent 67%),linear-gradient(165deg,transparent 62%,#0001 62%);z-index:-2}
+#type{position:absolute;top:10%;left:0;width:100%;text-align:center;font:italic 1000 12vw/.95 Arial;letter-spacing:-.09em;color:#fff9;z-index:-1;transform:scaleY(1.35);transform-origin:top}
+#scene{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:0}article:after{content:"";position:absolute;bottom:21%;left:21%;width:58%;height:7%;background:#180e0644;filter:blur(13px);border-radius:100%;pointer-events:none}#scene:hover{opacity:1}canvas,svg{width:100%;height:100%;display:block}article .row,nav{position:absolute;left:5%;right:5%;top:3%}nav{top:auto;bottom:4%}nav button,#pause{background:#fffe;width:46px;font-size:18px;padding:0}#dots{display:flex;gap:5px}#dots i{height:4px;background:#0003;width:20px}#dots .active{background:#111}
+aside{padding:clamp(24px,4vw,74px);align-self:center}h1,h2{font-size:clamp(38px,4vw,76px);line-height:1;letter-spacing:-.065em;margin:16px 0}h2{font-size:32px}p{color:#585956;margin:10px 0 20px}strong{font-size:26px;letter-spacing:-1px}#colors{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 24px}#colors button{padding:5px;border:2px solid transparent}#colors button[aria-pressed=true]{border-color:black}#colors span{display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}.cta{background:#151714;color:white;padding:17px 24px;width:100%}.green{background:#075f41}section,footer{margin:28px 3%;padding:22px 3%;border-top:1px solid #ccc;flex-wrap:wrap}footer{font-size:14px}details{width:100%;border-top:1px solid #ddd;padding:16px 0}summary{cursor:pointer}dialog{border:none;border-radius:24px;width:min(94%,510px);max-height:88dvh;padding:26px;color:inherit}dialog::backdrop{background:#101319aa;backdrop-filter:blur(6px)}dialog>button:first-child{float:right;font-size:20px}input,textarea,select{width:100%;padding:12px;border:1px solid #aaa;border-radius:12px;margin:6px 0 12px;font-size:16px}input[type=checkbox]{width:21px;height:21px;vertical-align:middle;accent-color:#075f41}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f5ee;padding:14px}#photo{max-width:100%;max-height:150px}#sticky{display:none}#pol{display:block;margin:10px 6%}#pol details{max-width:820px}#count{font-weight:bold}#saved{font-size:13px}#reviewBox{width:100%}
+@media(max-width:820px){main{display:block}article{min-height:0;height:clamp(305px,88vw,480px)}#type{font-size:19vw;top:15%}header{padding:10px 4%;height:62px}header b{font-size:21px}header img{width:36px}header small{font-size:10px}aside{padding:22px}h1{margin:10px 0}#colors{gap:0;margin:8px 0}#colors span{width:20px;height:20px}#colors{justify-content:space-between}#colors button{padding:3px}#dots i{width:13px}#sticky{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;padding:12px 5% calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 25px #0001}#sticky button{width:auto}body{padding-bottom:85px}article small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><b><img src=logo.webp alt=""> ChunoBox</b><small>Garage / Preview</small></header>
+<main><article id=stage><div id=type></div><button id=scene aria-label="Select this car and preview order"></button><div class=row><small id=num></small><button id=pause aria-label="Pause rotation">II</button></div><nav><button id=prev aria-label="Previous car">←</button><div id=dots></div><button id=next aria-label="Next car">→</button></nav></article>
+<aside><small>Metal series / Pack of 3</small><h1 id=model aria-live=polite></h1><strong>₹549</strong> · Proposed / 3-pack<p>3 metal-body cars per pack · No COD<br>Choose a style preference. Exact assortment and availability may vary.</p>
+<small>Explore the lineup</small><div id=colors></div><button class=cta onclick="openOrder()">Preview order &nbsp; ↗</button><p id=stock>Illustrations only · Orders paused. The pictured 3-pack lists ₹350 MRP. ₹549 is an unverified proposal.</p><a id=single>Want one car? Ask on WhatsApp ↗</a><p></p><a href="#reviews">☆☆☆☆☆ &nbsp; No ratings yet</a></aside></main>
+<section id=reviews><div><small>Collector photos</small><h2>Owner reviews</h2>No published reviews yet.</div><button onclick="review.showModal()">Write a review ↗</button><div id=reviewBox></div></section>
+<div id=pol><h2>Store policies</h2><div id=terms>
+<details><summary>Payment, COD & delivery</summary><p>No COD. Standard (7 days) or express (3 days) are estimated preferences, subject to availability. Charges and delivery time are confirmed on WhatsApp using your PIN code. Confirm the exact pack, total and payment method with ChunoBox before paying. This preview takes no payments or orders.</p></details>
+<details><summary>Packaging & damage</summary><p>We plan to use protective packing and record a packing video. If an item arrives damaged or incorrect, contact ChunoBox with the order reference and photos if available. Keep the packaging for inspection.</p></details>
+<details><summary>Returns, refunds & shipping costs</summary><p>Contact us before returning an item. For damage claims you may need to advance return postage where permitted. If inspection finds the correct product intact, a change-of-mind return may be declined and you may pay return and re-delivery costs agreed in advance. For defective or misdescribed goods, applicable refund, replacement and shipping rights remain protected. Ask about cancellation before dispatch.</p></details>
+<details><summary>Privacy & consent</summary><p>This demo saves the policy version, selected style and acceptance time on this browser only. Untick to remove. Delivery fields and review photos stay in memory until closed. In a connected store, WhatsApp receives the draft when opened. Only tap Send if you agree to share it with the seller for order handling.</p></details></div></div>
+<footer><b>ChunoBox</b><a href="https://www.instagram.com/chunobox/">Instagram ↗</a><a href="https://www.youtube.com/@ChunoBoxShop">YouTube ↗</a><a href="#pol">Policies</a></footer>
+<div class=row id=sticky><b id=short></b><button class=cta onclick="openOrder()">Preview ₹549 ↗</button></div>
+<dialog id=order><button onclick="order.close()" aria-label="Close">×</button><h2>Order preview</h2><b id=choice></b><p>Demo only. Use sample details. Orders paused. Nothing will be sent.</p>
+<form id=checkout><label>Number of packs<input type=number min=1 max=10 required value=1 id=qty></label><b id=total></b><br>
+<label>Full name<input required maxlength=60 pattern=".*\S.*" id=buyer autocomplete=off></label><label>Mobile<input required inputmode=numeric pattern="[6-9][0-9]{9}" placeholder="10 digits" id=mobile autocomplete=off></label><label>Street, city & state<textarea id=address required maxlength=240 minlength=8 autocomplete=off></textarea></label><label>PIN code<input required inputmode=numeric pattern="[1-9][0-9]{5}" id=pin autocomplete=off></label>
+<label>Delivery preference<select id=speed><option>Standard · 7 days</option><option>Express · 3 days</option></select></label>Delivery fee quoted on WhatsApp · No COD<br><button type=button onclick="policies.showModal()">Read store policies ↗</button><br><label><input type=checkbox required id=agree> I accept the policies and agree to share these details via WhatsApp.</label><p id=saved></p>
+<button class="cta green">Review WhatsApp message →</button></form><pre hidden id=message></pre><a hidden class="cta green" id=send>Open WhatsApp to review & send</a></dialog>
+<dialog id=policies><button onclick="policies.close()" aria-label="Close policies">×</button><h2>Policies · v1</h2><div id=copy></div><button class=cta onclick="agree.checked=true;record();policies.close()">Accept policies</button></dialog>
+<dialog id=review><button onclick="review.close()" aria-label="Close review">×</button><h2>Review your car</h2><p>Private preview only. Buyer verification and publishing are offline.</p><form id=feedback><label>Rating<select required id=stars><option value="">Choose stars</option><option>★★★★★</option><option>★★★★</option><option>★★★</option><option>★★</option><option>★</option></select></label><label>Your experience<textarea id=notes maxlength=500 required></textarea></label><label>Add photo<input type=file id=file accept="image/jpeg,image/png,image/webp"></label><img id=photo alt=""><button class=cta>Preview review</button></form><pre hidden id=draft></pre></dialog>
+<script src=three.min.js></script><script src=garage.js></script>
+</html>
