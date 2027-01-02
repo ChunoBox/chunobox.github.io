@@ -5,7 +5,7 @@
 // Replace individual public file links below or use direct image URLs. First photo leads.
 window.offer = {
   "name": "Metal toy cars",
-  "price": 549,
+  "price": 599,
   "orders": [],
   "reviews": [],
   "stock": null,
