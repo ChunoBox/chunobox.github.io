@@ -1,8 +1,19 @@
-// Enter a percentage from 0 to 100. Use 0 to disable the coupon.
+// Edit values and commit to main. Stock: null = ask, 0 = sold out, positive = packs left.
+// Source https://drive.google.com/drive/folders/13jMrCmQMo1BvkRthAmkLPpSxiWj7mp-W
+// Replace individual public file links below or use direct image URLs. First photo leads.
 window.offer = {
-  code: "HOTWHEELS20",
-  percent: 20,
-  // Only set a genuine offer deadline, e.g. YYYY-MM-DDTHH:MM:SS+05:30
-  endsAt: "",
-  previousPrice: null
+  "name": "Metal toy cars",
+  "price": 549,
+  "stock": null,
+  "code": "HOTWHEELS20",
+  "percent": 20,
+  "previousPrice": null,
+  "endsAt": "",
+  "photos": [
+    "https://drive.google.com/file/d/126d4CDNuAeqFugaaKjCfYZUYwd9KYEEK/view",
+    "https://drive.google.com/file/d/1zr-AoVGp36Ev1Stlpp9KHAXc_g2q5L-P/view",
+    "https://drive.google.com/file/d/1bU2DxdAChDMG9sw4YDl5pP2AKlM6drob/view",
+    "https://drive.google.com/file/d/1dQtWWP4lSBcriaY4n6WROOWkw0ayNymJ/view",
+    "https://drive.google.com/file/d/1TGjNAS2tsVxpGhcoic72ASGLmODdUaZG/view"
+  ]
 };

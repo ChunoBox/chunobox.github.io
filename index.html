@@ -61,20 +61,19 @@ dialog[open]{animation:appear .28s ease-out}
 #actions a{display:block;text-align:center;margin:10px 0}
 #apply{margin:0}.pair input{min-width:0}
 @media(max-width:800px){.art b{font-size:min(36vw,205px)}.art{aspect-ratio:1.12}.art small{background:#fffc;padding:3px 6px;border-radius:8px}}
-</style><script src="offer.js"></script></head>
+#deal{display:none}.album{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:4/5;touch-action:pan-y pinch-zoom;background:#efe6da}#strip{display:flex;height:100%;transition:transform .8s cubic-bezier(.22,.65,.26,1)}#strip img{flex:none;width:100%;height:100%;object-fit:cover}#pauseSlide,#count{position:absolute;bottom:14px;color:white;background:#141414cc;border-radius:30px;padding:11px;font-size:13px}#pauseSlide{left:14px;width:44px;height:44px}#count{right:14px}#picks{display:flex;gap:8px;margin:12px 3px}#picks button{padding:0;flex:1;border-radius:12px;overflow:hidden}#picks img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover}#picks [aria-current=true]{outline:2px solid #f65b13;outline-offset:2px}.open:disabled{opacity:.6;cursor:default}@media(prefers-reduced-motion:reduce){#strip{transition:none}}</style><script src="offer.js?v=gallery1"></script></head>
 <body><div class="glow" aria-hidden="true"></div>
 <header class="bar"><a class="brand" href="./"><span></span>ChunoBox</a><nav><a href="#policies">Policies</a><a href="#support">Contact ↗</a></nav></header>
 <main>
 <section class="product">
-<div class="gallery art" role="img" aria-label="Three illustrative metal toy cars">
-<b>TRIO</b><i></i><i></i><i></i><small>Illustration · Designs may vary</small></div>
+<div class="gallery"><div class="album"><div id="strip"></div><button id="pauseSlide" aria-label="Pause slideshow">Ⅱ</button><span id="count"></span></div><div id="picks"></div></div>
 <div class="info"><div class="eyebrow"><i></i> THE GARAGE &nbsp; / &nbsp; 01</div>
 <h1>Metal toy cars<span>.</span></h1>
-<div class="price"><strong>₹549</strong><del id="old" hidden></del><b>Pack of 3</b> Preview</div>
+<div class="price"><strong>₹549</strong><del id="old" hidden></del><b>Pack of 3</b></div><small id="inventory"></small>
 <div id="deal" class="deal" hidden></div><p id="clock" hidden></p>
 <p>Three metal cars in one pack. Confirm designs and delivery costs before buying.</p>
 <div class="lines"><div><b>In the box</b>3 metal-body cars</div><div><b>Delivery estimate</b>3 or 7 days</div><div><b>Payment</b>No cash on delivery</div></div>
-<button class="primary open">Preview order <span>↗</span></button>
+<button class="primary open">Check stock <span>↗</span></button>
 <p class="notice">Demo only. Price and availability are under review. Orders are paused.</p>
 <a id="single" class="contact">Looking for a single car? Ask on WhatsApp ↗</a>
 </div></section>
@@ -88,11 +87,11 @@ dialog[open]{animation:appear .28s ease-out}
 </div></section>
 </main>
 <footer id="support"><b>ChunoBox</b><a href="mailto:workbhavesh2007@gmail.com">Email ↗</a><a id="contact">WhatsApp ↗</a><a href="https://www.instagram.com/chunobox/">Instagram ↗</a><a href="https://www.youtube.com/@ChunoBoxShop">YouTube ↗</a></footer>
-<div id="dock"><div><b>Pack of 3</b><br>₹549 preview</div><button class="primary open">Preview order ↗</button></div>
+<div id="dock"><div><b>Pack of 3</b><br><span id="cost"></span></div><button class="primary open">Check stock ↗</button></div>
 <dialog id="order" aria-labelledby="orderTitle">
-<div class="top"><h2 id="orderTitle">Order preview</h2><button class="close" aria-label="Close">×</button></div>
+<div class="top"><h2 id="orderTitle">Pack enquiry</h2><button class="close" aria-label="Close">×</button></div>
 <form id="checkout" autocomplete="off">
-<div class="summary"><div><b>Metal cars · Pack of 3</b><div id="choice"></div><div id="total" aria-live="polite"></div></div><label>Packs<select id="qty"></select></label></div>
+<div class="summary"><div><b><span id="pack"></span> · 3 cars</b><div id="choice"></div><div id="total" aria-live="polite"></div></div><label>Packs<select id="qty"></select></label></div>
 <p class="notice">Use sample details. Sending an enquiry is optional. No payment or order is placed.</p>
 <h3>01 &nbsp; Store policies</h3>
 <button type="button" class="outline" id="read">Read policies · v3 ↗</button>
@@ -111,11 +110,8 @@ dialog[open]{animation:appear .28s ease-out}
 <div class="pair"><label>City / town<input id="city" required maxlength="60" pattern=".*\S.*"></label>
 <label>PIN code<input required id="pin" maxlength="6" inputmode="numeric" pattern="[1-9][0-9]{5}" placeholder="6 digits" title="Enter a 6-digit Indian PIN code starting with 1–9"></label></div>
 <label>State / union territory<select id="region" required><option value="">Choose state</option></select></label>
-<h3>03 &nbsp; Delivery preference</h3>
-<label>Estimated time<select id="speed"><option>Standard · 7 days</option><option>Express · 3 days</option></select></label>
-<p class="notice">No COD. Delivery charges and availability for your PIN code are confirmed on WhatsApp.</p>
-<h3>04 &nbsp; Price summary</h3>
-<div id="couponBlock"><label for="coupon">Coupon code (optional)</label><div class="pair"><input id="coupon" maxlength="40" placeholder="Enter code"><button id="apply" type="button" class="outline">Apply</button></div><small id="status" role="status"></small></div>
+<h3>03 &nbsp; Price summary</h3>
+<details id="couponBlock"><summary>Have a coupon? (optional)</summary><label for="coupon">Code</label><div class="pair"><input id="coupon" maxlength="40" placeholder="Enter code"><button id="apply" type="button" class="outline">Apply</button></div><small id="status" role="status"></small></details>
 <div id="bill" aria-live="polite"></div>
 <button class="primary green">Review enquiry →</button>
 <pre hidden id="draft" aria-live="polite"></pre><div id="actions" hidden><p>Open each draft separately and tap Send in the app. No automatic copy is sent.</p><a id="wa" class="primary green" rel="noreferrer" target="_blank">Open WhatsApp draft ↗</a><a id="mail" class="outline">Open email draft ↗</a></div>
@@ -128,14 +124,43 @@ const contact=text=>'https://wa.me/919370054439?text='+encodeURIComponent(text);
 $('contact').href=contact('Hi ChunoBox, I have a question about your toy cars.');
 $('single').href=contact('Hi ChunoBox, please share single-car options and prices.');
 const form=$('checkout'),order=$('order'),agree=$('agree'),draft=$('draft'),policy=$('policy'),qty=$('qty');
-const key='chunobox.car-policies.v3',unitPrice=549;
-for(let i=1;i<=10;i++)qty.add(new Option(i,i));
+const key='chunobox.car-policies.v3',unitPrice=window.offer.price;
+for(let i=1;i<=Math.min(window.offer.stock??10,10);i++)qty.add(new Option(i,i));
 'Andaman and Nicobar Islands|Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chandigarh|Chhattisgarh|Dadra and Nagar Haveli and Daman and Diu|Delhi|Goa|Gujarat|Haryana|Himachal Pradesh|Jammu and Kashmir|Jharkhand|Karnataka|Kerala|Ladakh|Lakshadweep|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Puducherry|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal'.split('|').forEach(s=>$('region').add(new Option(s,s)));
 $('copy').innerHTML=$('terms').innerHTML;
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 let stamp='',locationPin='',requestId=0;
 const offer=window.offer||{},money=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:n%100?2:0});
 let applied=false;
+
+document.title=offer.name+' · ChunoBox';
+document.querySelector('h1').firstChild.nodeValue=$('pack').textContent=offer.name;
+document.querySelector('.price strong').textContent=$('cost').textContent=money(unitPrice*100);
+if(offer.stock!=null){
+ $('inventory').textContent=offer.stock>0?offer.stock+' packs left':'Out of stock';
+ if(offer.stock<=0)document.querySelectorAll('.open').forEach(b=>{b.disabled=true;b.textContent='Out of stock'})
+}
+const originals=["126d4CDNuAeqFugaaKjCfYZUYwd9KYEEK", "1zr-AoVGp36Ev1Stlpp9KHAXc_g2q5L-P", "1bU2DxdAChDMG9sw4YDl5pP2AKlM6drob", "1dQtWWP4lSBcriaY4n6WROOWkw0ayNymJ", "1TGjNAS2tsVxpGhcoic72ASGLmODdUaZG"],strip=$('strip'),picks=$('picks'),pause=$('pauseSlide'),album=strip.parentNode,n=offer.photos.length;
+let slide=0,timer,startX;
+offer.photos.forEach((url,i)=>{
+ const id=url.match(/(?:\/d\/|[?&]id=)([\w-]+)/)?.[1],local=originals.indexOf(id);
+ const img=new Image();img.src=local>=0?local+'.webp':id?'https://lh3.googleusercontent.com/d/'+id+'=w1400':url;
+ img.alt=offer.name+' · photo '+(i+1);strip.append(img);
+ const b=document.createElement('button');b.append(img.cloneNode());b.onclick=()=>{show(i);stop()};picks.append(b);
+});
+strip.append(strip.firstChild.cloneNode());
+strip.lastChild.alt='';
+function show(i){
+ slide=i;strip.style.transform='translateX(-'+100*i+'%)';
+ $('count').textContent='0'+(i%n+1)+' / 0'+n;
+ [...picks.children].forEach((b,j)=>b.setAttribute('aria-current',j===i%n))
+}
+function stop(){clearInterval(timer);timer=null;pause.textContent='▶';pause.setAttribute('aria-label','Play slideshow')}
+function play(){pause.textContent='Ⅱ';pause.setAttribute('aria-label','Pause slideshow');timer=setInterval(()=>{if(document.hidden||document.querySelector('dialog[open]'))return;if(slide===n){strip.style.transition='none';show(0);void strip.offsetWidth;strip.style.transition=''}show(slide+1)},3000)}
+pause.onclick=()=>timer?stop():play();
+album.ontouchstart=e=>startX=e.touches[0].clientX;
+album.ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){stop();show((slide+n+Math.sign(-dx))%n)}};
+show(0);if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop();else play();
 const active=()=>offer.code&&offer.percent>0&&offer.percent<=100&&(!offer.endsAt||Date.parse(offer.endsAt)>Date.now());
 function clearDraft(){
  draft.hidden=$('actions').hidden=true;draft.textContent='';
@@ -148,7 +173,7 @@ function clearDraft(){
 }
 function promos(){
  $('deal').hidden=$('couponBlock').hidden=!active();
- if(active())$('deal').textContent=offer.code+' · '+offer.percent+'% off · '+money(54900-Math.round(549*offer.percent))+' per pack with code';
+ if(active())$('deal').textContent=offer.code+' · '+offer.percent+'% off · '+money(unitPrice*100-Math.round(unitPrice*offer.percent))+' per pack with code';
  if(offer.previousPrice>unitPrice){$('old').hidden=false;$('old').textContent='₹'+offer.previousPrice}
  $('clock').hidden=!offer.endsAt||!active();
  if(!$('clock').hidden){let sec=Math.ceil((Date.parse(offer.endsAt)-Date.now())/1000);$('clock').textContent='Coupon ends in '+Math.floor(sec/3600)+'h '+Math.floor(sec/60%60)+'m '+sec%60+'s'}
@@ -178,7 +203,7 @@ function consent(){
  $('fields').hidden=$('fields').disabled=false;
  }else clearPrivate();
  try{
- if(stamp)localStorage.setItem(key,JSON.stringify({version:2,acceptedAt:stamp}));
+ if(stamp)localStorage.setItem(key,JSON.stringify({version:3,acceptedAt:stamp}));
  else localStorage.removeItem(key);
  $('saved').textContent=stamp?'Accepted · saved in this browser':'Consent removed.';
  }catch{$('saved').textContent='Storage unavailable. Only this session will be updated.'}
@@ -188,7 +213,7 @@ $('read').onclick=()=>{policy.showModal();policy.scrollTop=0};
 $('accept').onclick=()=>{agree.checked=true;consent();policy.close();$('buyer').focus({preventScroll:true});$('fields').querySelector('h3').scrollIntoView({block:'start'})};
 function openOrder(){
  form.reset();clearPrivate();$('saved').textContent='';
- $('choice').textContent='Assorted pack';
+ $('choice').textContent=offer.name;
  try{let old=JSON.parse(localStorage.getItem(key));if(old?.acceptedAt)$('saved').textContent='Last accepted '+old.acceptedAt.slice(0,10)+'. Confirm again for this draft.'}catch{}
  order.showModal();order.scrollTop=0
 }
@@ -235,7 +260,7 @@ form.onsubmit=e=>{
  if(applied&&!active()){promos();return}
  if(!applied&&active()&&val('coupon').toUpperCase()===offer.code.toUpperCase())$('apply').click();
  draft.textContent=['ChunoBox · Price and availability enquiry (preview)',qty.value+' pack(s) of 3 · '+$('choice').textContent,$('bill').textContent,
- 'Delivery request: '+val('speed')+' · No COD',val('buyer')+' · +91 '+val('mobile'),
+ 'Delivery by PIN · No COD',val('buyer')+' · +91 '+val('mobile'),
  'Home: '+['house','city','region','pin'].map(val).join(', '),val('landmark')?'Landmark: '+val('landmark'):'',
  locationPin?'GPS: https://maps.google.com/?q='+locationPin:'',
  'Policies v3 accepted '+stamp,'Please confirm the pack, MRP, availability and delivery fee.'].filter(Boolean).join('\n');
