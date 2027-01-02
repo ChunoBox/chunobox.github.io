@@ -28,11 +28,6 @@ nav a:hover,footer a:hover,.link:hover{text-decoration:underline}
 .rail{display:flex;height:100%;transition:transform .82s cubic-bezier(.25,.7,.25,1)}
 .slide{width:100%;height:100%;flex:none;display:grid;place-items:center;position:relative;cursor:zoom-in}
 .slide img{display:block;max-width:100%;height:100%;width:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-.studio:before,.studio:after{content:'';position:absolute;width:88%;height:23%;border-radius:100%;transform:rotate(-19deg);border:2px solid #fff;box-shadow:0 -3px 9px #fff9,0 4px 8px #a7d1f640}
-.studio:after{border:solid 2px;border-color:transparent transparent #67c9ec #fff;clip-path:inset(50% 0 0);opacity:.9}
-.studio .packshot{position:relative;height:87%;width:auto;aspect-ratio:480/642;transform:translate(-1%,-3%) rotate(-8deg);filter:drop-shadow(10px 19px 15px #283d7150);animation:float 5s ease-in-out infinite alternate}
-.studio img{clip-path:polygon(evenodd,38.8% 12.2%,80.8% 8.5%,81.6% 9%,79.5% 23.8%,79.9% 24.3%,68.1% 87.7%,61.2% 93.6%,60% 93.8%,21.9% 80.4%,25.9% 24.5%,26.9% 22.6%,37.9% 21.9%,38.8% 12.2%,50.3% 17.2%,50.8% 18.2%,64% 17.5%,64.6% 16.5%,64% 15.5%,60% 15.5%,59.1% 14%,57.6% 13.6%,55.9% 14%,54.7% 15.8%,51% 16.2%,50.3% 17.2%)}
-@keyframes float{to{transform:translate(-1%,-4.5%) rotate(-5deg)}}
 #expand,#pauseSlide,.galleryControls{position:absolute}
 #expand{right:18px;top:18px}
 #pauseSlide{left:18px;bottom:18px}
@@ -77,14 +72,6 @@ p{color:var(--muted);margin:9px 0;line-height:1.65}
 .facts b{display:block;color:var(--ink);font-size:14px}
 .link{font-size:14px;color:#105496;gap:4px}
 .link svg{width:17px}
-.collection{margin-bottom:46px}
-.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-figure{margin:0;padding:24px;background:linear-gradient(135deg,#edf8f4,#f9fbf6);border-radius:26px;text-align:center}
-figure:nth-child(2){background:linear-gradient(135deg,#e8f0ff,#f5faff)}
-figure:nth-child(3){background:linear-gradient(135deg,#fff0e6,#fffaf6)}
-figure img{width:95%;height:clamp(55px,10vw,128px);object-fit:contain;filter:drop-shadow(0 10px 6px #141b3629);transition:transform .5s}
-figure:hover img{transform:translateY(-5px)}
-figcaption{font-weight:700;margin-top:10px}
 .block,footer{padding:38px 0;border-top:1px solid var(--line)}
 .block{align-items:flex-start}
 .block>div{max-width:62%}
@@ -143,7 +130,7 @@ pre,#bill,.reviewCard{font:500 14px/1.75 Jakarta,sans-serif;white-space:pre-line
  #picks{gap:8px;margin:9px auto}
  #picks button{border-radius:14px}
  #picks img{border-radius:9px}
- .info,.collection,.block,footer{padding-inline:10px}
+ .info,.block,footer{padding-inline:10px}
  .info{margin-top:16px}
  h1{font-size:clamp(30px,8vw,42px);margin:10px 0}
  .lead{font-size:15px}
@@ -155,10 +142,6 @@ pre,#bill,.reviewCard{font:500 14px/1.75 Jakarta,sans-serif;white-space:pre-line
  .stepper button{width:36px}
  .open{padding:12px 14px;font-size:13px;gap:7px}
  .intro{text-align:left}
- .collection{margin-bottom:30px}
- .cars{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
- figure{padding:12px 3px;border-radius:16px}
- figcaption{font-size:11px}
  .block{padding-block:26px}
  #terms,.block>div{width:100%;max-width:100%}
  #write{margin-top:14px}
@@ -170,11 +153,10 @@ pre,#bill,.reviewCard{font:500 14px/1.75 Jakarta,sans-serif;white-space:pre-line
 @media(max-width:365px){.open svg{display:none}.open{padding:9px}.cost strong{font-size:18px}.summary img{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .slide{grid-template-rows:100%;grid-template-columns:100%}
-.studio .packshot{height:95%}
 #pauseSlide{font-size:0}
 #pauseSlide:before{content:"";width:5px;height:15px;border-inline:solid 4px var(--ink)}
 #pauseSlide[aria-label="Play slideshow"]:before{width:0;height:0;border:8px solid transparent;border-right:0;border-left:13px solid var(--ink)}
-.price:has(del[hidden]){display:none}
+
 .cost strong{font-size:26px}
 .cost small{font-weight:650}
 #dock{margin-top:24px}
@@ -183,7 +165,6 @@ pre,#bill,.reviewCard{font:500 14px/1.75 Jakarta,sans-serif;white-space:pre-line
  #dock{margin:0}
  .cost strong{font-size:clamp(17px,5.8vw,23px)}
  .intro{margin-top:13px}
- .studio .packshot{height:91%}
  .galleryControls{gap:0}
  .galleryControls button{width:36px}
 }
@@ -192,3 +173,26 @@ pre,#bill,.reviewCard{font:500 14px/1.75 Jakarta,sans-serif;white-space:pre-line
  .open{padding:9px 10px;gap:6px}
  .stepper button{width:32px}
 }
+.stage{
+  width:min(100%, 475px);
+  height:auto;
+  max-height:none;
+  aspect-ratio:4 / 5;
+  margin:auto;
+}
+.stage:has(#pauseSlide[hidden]){aspect-ratio: 1376 / 1840}
+.gallery:has(#picks[hidden]){margin-bottom:20px}
+@media(max-width:850px){
+  .stage{width:min(100%, 48svh)}
+}
+
+.price{margin:10px 0 14px}
+.price del{color:#667088;font-size:19px;text-decoration-thickness:2px}
+.rotation{display:flex;align-items:center;gap:10px;padding:3px 13px;background:#e9f2ff;border-radius:15px;min-height:50px;color:#19395f}
+.rotation:before{content:'';width:7px;height:7px;border-radius:50%;background:#307bc8;box-shadow:0 0 0 4px #307bc81a;flex:none}
+#orders{flex:1;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+#orders span{display:block;animation:enter .48s ease}
+#pauseOrders,#pauseReviews{font-size:12px;color:#204f84;text-decoration:underline;text-underline-offset:3px}
+#reviews>div{width:100%}
+.reviewCard img{margin-top:12px}
+@media(max-width:850px){.stage{width:min(100%,41svh)}.price{margin:8px 0 12px}.lead{margin-top:13px}}

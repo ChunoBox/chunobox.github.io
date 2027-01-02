@@ -14,10 +14,8 @@ window.offer = {
   "previousPrice": null,
   "endsAt": "",
   "photos": [
-    "https://drive.google.com/file/d/126d4CDNuAeqFugaaKjCfYZUYwd9KYEEK/view",
-    "https://drive.google.com/file/d/1zr-AoVGp36Ev1Stlpp9KHAXc_g2q5L-P/view",
-    "https://drive.google.com/file/d/1bU2DxdAChDMG9sw4YDl5pP2AKlM6drob/view",
-    "https://drive.google.com/file/d/1dQtWWP4lSBcriaY4n6WROOWkw0ayNymJ/view",
-    "https://drive.google.com/file/d/1TGjNAS2tsVxpGhcoic72ASGLmODdUaZG/view"
+    "https://drive.google.com/file/d/1sIszqjgoI3iy4kiUsLTGeLxNlavozMou/view",
+    "https://drive.google.com/file/d/1rmzabOkcRgIHoJ6iv9VobH2tPrNHEj9z/view",
+    "https://drive.google.com/file/d/17ITO0Rr-wIFuVRcRatTd6g22NtXcxKrr/view"
   ]
 };

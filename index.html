@@ -8,9 +8,9 @@
 <meta name="description" content="Explore a three-car set from ChunoBox. See the pack up close and ask about available designs and delivery to your PIN code.">
 <link rel="icon" href="logo.webp">
 <link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="0.webp" as="image">
-<link rel="stylesheet" href="breeze.css">
-<script src="offer.js?v=collection2"></script>
+<link rel="preload" href="lineup.webp" as="image">
+<link rel="stylesheet" href="breeze.css?v=trio">
+<script src="offer.js?v=trio"></script>
 </head>
 <body>
 <header>
@@ -39,10 +39,11 @@
   <article class="info">
    <div class="tagline"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg> Pack of 3</span><a href="#reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2L5.8 21 7 14.1 2 9.3l6.9-1Z"/></svg> <span id="starsLabel">Reviews</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
    <h1>Metal toy cars</h1>
-   <p class="lead">Three different designs in one box. Which one gets the front spot on your desk?</p>
    <div class="price"><strong>₹549</strong><del id="old" hidden></del><span>per pack</span></div>
    <small id="inventory"></small>
-   <div id="deal" hidden></div><p id="clock" hidden></p><p id="orders" hidden></p>
+   <div id="deal" hidden></div><p id="clock" hidden></p>
+   <div class="rotation"><div id="orders"></div><button id="pauseOrders" aria-label="Pause pack updates">Pause</button></div>
+   <p class="lead">Three different designs in one box. Which one gets the front spot on your desk?</p>
    <div id="dock">
     <div class="cost"><strong id="cost"></strong><small id="packTotal"></small></div>
     <div class="stepper"><button id="minus" aria-label="One fewer pack">−</button><output id="amount" aria-live="polite">1</output><button id="plus" aria-label="One more pack">+</button></div>
@@ -56,16 +57,8 @@
    <a id="single" class="link">Want just one car? Chat with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
   </article>
  </section>
- <section class="collection">
-  <h2>Meet the cars</h2><p>A closer look at the collection. Your three may vary.</p>
-  <div class="cars">
-   <figure><img loading="lazy" src="style-0.png" alt="Green toy coupe"><figcaption>Sport coupe</figcaption></figure>
-   <figure><img loading="lazy" src="style-1.png" alt="Blue toy pickup with flame decals"><figcaption>Flame pickup</figcaption></figure>
-   <figure><img loading="lazy" src="style-2.png" alt="Orange open-wheel toy racer"><figcaption>Formula racer</figcaption></figure>
-  </div>
- </section>
  <section class="block" id="reviews">
-  <div><h2>Customer reviews</h2><p id="ratings">Have this set? Share a photo and tell us which car you reach for first.</p><div id="reviewList"></div></div>
+  <div><h2>Customer reviews</h2><p id="ratings">Have this set? Share a photo and tell us which car you reach for first.</p><div id="reviewList"></div><button id="pauseReviews" hidden>Pause reviews</button></div>
   <button class="outline" id="write"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.2L5.8 21 7 14.1 2 9.3l6.9-1Z"/></svg> Write a review</button>
  </section>
  <section class="block" id="policies"><h2>Store policies</h2>
@@ -132,25 +125,30 @@ if(offer.stock!=null){
  $('inventory').textContent=offer.stock>0?offer.stock+' packs left':'Out of stock';
  if(offer.stock<=0)document.querySelectorAll('.open').forEach(b=>{b.disabled=true;b.textContent='Out of stock'})
 }
-const originals=["126d4CDNuAeqFugaaKjCfYZUYwd9KYEEK", "1zr-AoVGp36Ev1Stlpp9KHAXc_g2q5L-P", "1bU2DxdAChDMG9sw4YDl5pP2AKlM6drob", "1dQtWWP4lSBcriaY4n6WROOWkw0ayNymJ", "1TGjNAS2tsVxpGhcoic72ASGLmODdUaZG"],strip=$('strip'),picks=$('picks'),pause=$('pauseSlide'),album=strip.parentNode,n=offer.photos.length;
+const originals=new Map(Object.entries({
+  "1sIszqjgoI3iy4kiUsLTGeLxNlavozMou": "lineup.webp",
+  "1rmzabOkcRgIHoJ6iv9VobH2tPrNHEj9z": "green.webp",
+  "17ITO0Rr-wIFuVRcRatTd6g22NtXcxKrr": "black.webp"
+}));
+const strip=$('strip'), picks=$('picks'), pause=$('pauseSlide'), album=strip.parentNode;
+const n=offer.photos.length;
 let slide=0,timer,startX;
 offer.photos.forEach((url,i)=>{
- const id=url.match(/(?:\/d\/|[?&]id=)([\w-]+)/)?.[1],local=originals.indexOf(id);
- const img=new Image();img.src=local>=0?local+'.webp':id?'https://lh3.googleusercontent.com/d/'+id+'=w1400':url;
+ const id=url.match(/(?:\/d\/|[?&]id=)([\w-]+)/)?.[1],local=originals.get(id);
+ const img=new Image();img.src=local||(id?'https://lh3.googleusercontent.com/d/'+id+'=w1400':url);
  img.alt=offer.name+' · photo '+(i+1);const panel=document.createElement('div');
  panel.className='slide';
- if(local===0){
-   panel.classList.add('studio');
-   const frame=document.createElement('div');
-   frame.className='packshot';
-   frame.append(img);
-   panel.append(frame);
- }else panel.append(img);
+ panel.append(img);
  strip.append(panel);
  const b=document.createElement('button');b.append(img.cloneNode());b.onclick=()=>{show(i);stop()};picks.append(b);
 });
-strip.append(strip.firstChild.cloneNode());
-strip.lastChild.setAttribute('aria-hidden','true');
+if(n>1){
+ const loop=strip.firstChild.cloneNode();
+ loop.setAttribute('aria-hidden','true');
+ strip.append(loop);
+}else{
+ pause.hidden=picks.hidden=document.querySelector('.galleryControls').hidden=true;
+}
 $('chosenPhoto').src=picks.firstChild.firstChild.src;
 function fullPhoto(){
  stop();
@@ -211,7 +209,7 @@ function play(){pause.textContent='Ⅱ';pause.setAttribute('aria-label','Pause s
 pause.onclick=()=>timer?stop():play();
 album.ontouchstart=e=>startX=e.touches[0].clientX;
 album.ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){stop();show((slide+n+Math.sign(-dx))%n)}};
-show(0);if(matchMedia('(prefers-reduced-motion: reduce)').matches)stop();else play();
+show(0);if(n<2||matchMedia('(prefers-reduced-motion: reduce)').matches)stop();else play();
 const active=()=>offer.code&&offer.percent>0&&offer.percent<=100&&(!offer.endsAt||Date.parse(offer.endsAt)>Date.now());
 function clearDraft(){
  draft.hidden=$('actions').hidden=true;draft.textContent='';
@@ -225,7 +223,7 @@ function clearDraft(){
 function promos(){
  $('couponBlock').hidden=!active();
  if(active())$('deal').textContent=offer.code+' · '+offer.percent+'% off · '+money(unitPrice*100-Math.round(unitPrice*offer.percent))+' per pack with code';
- if(offer.previousPrice>unitPrice){$('old').hidden=false;$('old').textContent='₹'+offer.previousPrice}
+ if(offer.previousPrice>unitPrice){$('old').hidden=false;$('old').textContent=money(offer.previousPrice*100)}
  $('clock').hidden=!offer.endsAt||!active();
  if(!$('clock').hidden){let sec=Math.ceil((Date.parse(offer.endsAt)-Date.now())/1000);$('clock').textContent='Coupon ends in '+Math.floor(sec/3600)+'h '+Math.floor(sec/60%60)+'m '+sec%60+'s'}
  if(applied&&!active()){clearDraft();$('status').textContent='Expired'}
@@ -344,21 +342,69 @@ form.onsubmit=e=>{
  draft.hidden=$('actions').hidden=false;draft.scrollIntoView({block:'center'})
 };
 $('write').onclick=()=>$('review').showModal();
+function rotateCards(container, button, interval){
+ const cards=Array.from(container.children);
+ if(cards.length<2){
+  button.hidden=true;
+  return;
+ }
+ let index=0, timer;
+ const reviewMode=container.id==='reviewList';
+ const label=reviewMode?'reviews':'pack updates';
+ function render(){
+  cards.forEach((card,i)=>card.hidden=i!==index);
+ }
+ function toggle(play){
+  clearInterval(timer);
+  timer=null;
+  if(play) timer=setInterval(()=>{
+   if(document.hidden || document.querySelector('dialog[open]'))return;
+   index=(index+1)%cards.length;
+   render();
+  },interval);
+  button.textContent=(play?'Pause':'Play')+(reviewMode?' reviews':'');
+  button.setAttribute('aria-label',(play?'Pause ':'Play ')+label);
+ }
+ button.hidden=false;
+ button.onclick=()=>toggle(!timer);
+ render();
+ toggle(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
 const reviews=(offer.reviews||[]).filter(r=>Number.isInteger(r.stars)&&r.stars>=1&&r.stars<=5);
 if(reviews.length){
- $('starsLabel').textContent=(reviews.reduce((sum,r)=>sum+r.stars,0)/reviews.length).toFixed(1)+' ('+reviews.length+')';
- $('ratings').textContent=(reviews.reduce((sum,r)=>sum+r.stars,0)/reviews.length).toFixed(1)+' / 5 · '+reviews.length+' reviews';
+ const average=(reviews.reduce((sum,r)=>sum+r.stars,0)/reviews.length).toFixed(1);
+ $('starsLabel').textContent=average+' ('+reviews.length+')';
+ $('ratings').textContent=average+' / 5 · '+reviews.length+(reviews.length===1?' review':' reviews');
  for(const review of reviews){
- const card=document.createElement('article');card.className='reviewCard';card.textContent='★'.repeat(review.stars)+' · '+review.name+' — '+review.text;
- if(review.photo){const photo=new Image();photo.src=review.photo;photo.alt='Customer photo';card.append(photo)}
- $('reviewList').append(card)
+  const card=document.createElement('article');
+  card.className='reviewCard';
+  const author=document.createElement('b');
+  author.textContent='★'.repeat(review.stars)+' · '+review.name;
+  const comment=document.createElement('p');
+  comment.textContent=review.text;
+  card.append(author,comment);
+  if(review.photo){
+   const photo=new Image();
+   photo.src=review.photo;
+   photo.alt='Customer photo';
+   card.append(photo);
+  }
+  $('reviewList').append(card);
  }
+ rotateCards($('reviewList'),$('pauseReviews'),6000);
 }
-const activity=(offer.orders||[]).filter(o=>o.name&&o.date&&o.packs>0);
-if(activity.length){
- let position=0;const showOrder=()=>{const o=activity[position++%activity.length];$('orders').textContent=o.date+' · '+o.name+' ordered '+o.packs+' pack(s)';$('orders').hidden=false};
- showOrder();if(activity.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(showOrder,7000)
+const orders=(offer.orders||[]).filter(o=>o.name&&o.date&&Number.isInteger(o.packs)&&o.packs>0);
+const updates=orders.length?orders.map(o=>o.name+' ordered '+o.packs+(o.packs===1?' pack':' packs')+' · '+o.date):[
+ '3 metal-body cars in every pack',
+ 'Ask for a photo of the available set',
+ 'Get a delivery quote for your PIN code'
+];
+for(const text of updates){
+ const line=document.createElement('span');
+ line.textContent=text;
+ $('orders').append(line);
 }
+rotateCards($('orders'),$('pauseOrders'),4500);
 let blob;
 $('file').onchange=()=>{
  URL.revokeObjectURL(blob);$('photo').removeAttribute('src');let f=$('file').files[0];if(!f)return;
