@@ -4,23 +4,63 @@
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#faf9f5">
 <title>ChunoBox | Metal toy cars · Pack of 3</title>
 <meta name="description" content="Explore three-car packs, browse real product photos and spin five illustrative 3D models in the ChunoBox garage.">
-<link rel="icon" href="logo.webp"><link rel="stylesheet" href="studio.css"><link rel="preload" as="image" href="trio.webp">
-<script defer src="collection.js?v=360"></script></head>
-<body>
+<link rel="icon" href="logo.webp"><style>@font-face{font-family:J;src:url(jakarta.woff2);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#1b1b19;font:500 15px/1.55 J,sans-serif}body:has(dialog[open]){overflow:hidden}
+a,button{color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}button{border:none;border-radius:30px;background:transparent;min-height:44px;padding:0 14px;transition:transform .2s}button:hover{transform:translateY(-2px)}button:active{transform:scale(.97)}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus,select:focus{outline:3px solid #ed7027;outline-offset:2px}
+.bar,main,footer{width:min(92%,1220px);margin:auto}
+.bar,.brand,nav,.price,.lines div,.block,footer,.top,.summary,#dock,.slides,.mode,.pair{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.bar{height:82px}.brand{font-size:25px;font-weight:800;letter-spacing:-1.6px;gap:6px}.brand span{background:url(logo.webp) center -11px/65px no-repeat;width:43px;height:34px;mix-blend-mode:multiply}nav,footer{font-size:14px;gap:28px}
+.product{display:grid;grid-template-columns:1.08fr 1fr;gap:7%;align-items:center;margin:14px 0 70px}
+.gallery{min-width:0}.stage{position:relative;border-radius:25px;overflow:hidden;background:#e9e6dd;isolation:isolate;aspect-ratio: .95;touch-action:pan-y;user-select:none}
+.stage:after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,#0008);pointer-events:none;z-index:-1}
+#hero,#viewer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.mode,#number,.slides{position:absolute;left:4%;top:4%;color:#fff}#number{left:auto;right:4%;border-radius:24px;padding:9px 15px;background:#111a;font-size:13px;font-variant-numeric:tabular-nums}
+.slides{top:auto;bottom:4%;right:4%;text-align:center;font-size:14px;font-weight:700}.slides button,#controls button{background:white;color:#151515;min-width:44px;font-size:19px;padding:0}#caption{text-shadow:0 1px 5px #000}
+#thumbs{display:flex;gap:12px;margin-top:14px}#thumbs button{padding:3px;width:18%;aspect-ratio:1;max-width:90px;border-radius:16px;border:2px solid transparent}#thumbs img{width:100%;height:100%;border-radius:11px;object-fit:cover;display:block}#thumbs [aria-pressed=true]{border-color:#e45a17}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800}.eyebrow i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#f36521;margin-right:6px}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.08;margin:15px 0}h1{font-size:clamp(42px,5vw,72px)}h1 span{color:#ed6826}h2{font-size:34px}h3{font-size:20px;letter-spacing:-.03em;margin:26px 0 16px}
+.price{justify-content:flex-start;font-size:17px;letter-spacing:-.4px;font-weight:700}.price b{border-right:1px solid #ccc;padding-right:16px}.price small{font-weight:500;color:#676761}
+p{color:#585955;line-height:1.7}.lines{margin:25px 0}.lines div{font-size:14px;border-top:1px solid #d8d8d2;padding:13px 0}.primary,.outline{border-radius:14px;padding:16px 20px}.primary{background:#1c1d1a;color:white;width:100%;font-size:16px;min-height:54px}.primary span{float:right}.green{background:#096241}.notice,#help,#geo,#saved{font-size:13px;color:#64645e;line-height:1.55;margin:12px 0}.contact{font-size:14px;color:#0a6244}.outline{border:1px solid #c9c9bf;padding:11px 16px;font-size:14px}
+.block,footer{border-top:1px solid #dcdad2;padding:45px 0}.block{align-items:flex-start}.block p{margin:6px 0}#terms{width:57%}details{border-bottom:1px solid #ddd;padding:15px 0}summary{cursor:pointer;font-weight:700}footer{flex-wrap:wrap}footer b{margin-right:auto}
+dialog{background:#fffefa;width:min(96%,540px);padding:0 24px 26px;border-radius:22px;border:none;max-height:91dvh;overscroll-behavior:contain;color:inherit}dialog::backdrop{background:#10110f9c;backdrop-filter:blur(5px)}.top{position:sticky;top:0;background:#fffefa;z-index:2;padding:12px 0}.top h2{font-size:26px;margin:0}.close{font-size:24px;background:#f3f2ec;width:44px;padding:0}
+.summary{background:#f3f1ea;border-radius:16px;padding:12px;font-size:13px;gap:10px}.summary img{width:55px;height:73px;object-fit:cover;border-radius:9px}.summary label{margin-left:auto}#total{font-weight:700;margin-top:4px}
+fieldset{border:0;padding:0;margin:0;min-width:0}label{font-size:14px;font-weight:700;display:block;min-width:0}input,select,textarea{display:block;width:100%;font:500 16px J,sans-serif;color:inherit;border:1px solid #c6c6bf;border-radius:11px;margin:6px 0 14px;padding:12px;background:white}.summary select{padding:8px;margin-bottom:0;width:62px}.check{display:flex;gap:10px;align-items:flex-start;margin-top:15px;cursor:pointer;font-weight:500}.check input{flex:none;width:21px;height:21px;margin:2px 0;accent-color:#136147}.pair label{width:50%}
+#photo{max-width:100%;max-height:200px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f2ec;font:500 14px/1.55 J,sans-serif;padding:16px;border-radius:12px}#copy{margin-bottom:20px}#dock,[hidden]{display:none!important}
+@media(max-width:800px){
+.bar{height:66px}.brand{font-size:21px;gap:1px}.brand span{transform:scale(.86)}nav{font-size:12px;gap:14px}.product{display:block;margin:0 auto 34px;max-width:550px}.stage{aspect-ratio:.86;border-radius:20px}#thumbs{gap:5px;margin-top:8px}#thumbs button{width:20%;padding:2px}.info{padding:22px 4px 0}h1{margin:9px 0;font-size:40px}.info>p{margin:12px 0}.price{font-size:16px}.block{display:block;padding:30px 3px}#terms{width:100%}.outline{margin-top:8px}footer{padding:24px 0 120px;gap:14px;font-size:12px}
+#dock{display:flex!important;position:fixed;bottom:0;width:100%;background:#fffefa;box-shadow:0 -2px 14px #15151512;font-size:13px;padding:10px 4% calc(10px + env(safe-area-inset-bottom))}#dock button{width:auto;font-size:14px;min-height:48px}dialog{padding:0 16px 24px}.slides{gap:6px;font-size:12px}.summary img{width:46px;height:62px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.glow{position:fixed;inset:-18%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 72% 30%,#ffb87c40,transparent 43%),radial-gradient(ellipse at 21% 72%,#80badf32,transparent 44%);opacity:.48;animation:drift 19s ease-in-out alternate infinite}
+@keyframes drift{to{opacity:.83;transform:translate3d(-8%,7%,0) scale(1.07)}}
+.stage:after{height:16%;background:linear-gradient(transparent,#19100533)}
+#caption{padding:6px 12px;border-radius:22px;background:#17141099;backdrop-filter:blur(6px)}
+#number{top:4%;right:4%;left:auto}
+#hero{touch-action:pan-y pinch-zoom}
+.check{position:relative;padding:15px 12px 24px;border-radius:15px;border:1px solid #e7dacc;background:#fff7ef;gap:16px}
+.check:has(input:checked){background:#f2f8f3;border-color:#b8d4c6;padding-bottom:15px}
+.tap{position:absolute;pointer-events:none;width:34px;height:38px;left:12px;top:22px;color:#af430b;opacity:.95;animation:tip 2.1s ease-in-out 3}
+.ripple{transform-origin:15px 12px;animation:ring 2.1s ease-out 3;opacity:0}
+@keyframes tip{0%,75%,100%{transform:translate(1px,9px);opacity:.68}36%,47%{transform:translate(0,-3px) scale(.91);opacity:1}}
+@keyframes ring{0%,35%{transform:scale(.48);opacity:0}40%{opacity:.85}71%,100%{transform:scale(1.58);opacity:0}}
+#agree:checked~.tap{display:none}
+#fields h3{scroll-margin-top:85px}
+dialog[open]{animation:appear .28s ease-out}
+@keyframes appear{from{opacity:.25;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.tap{display:none}}
+</style><link rel="preload" as="image" href="trio.webp">
+</head>
+<body><div class="glow" aria-hidden="true"></div>
 <header class="bar"><a class="brand" href="./"><span></span>ChunoBox</a><nav><a href="#policies">Policies</a><a href="#support">Contact ↗</a></nav></header>
 <main>
 <section class="product">
 <div class="gallery">
 <div class="stage" id="stage">
 <img id="hero" src="trio.webp" alt="Box with three toy cars" draggable="false">
-<div id="viewer" hidden tabindex="0" role="group" aria-label="3D model. Arrow keys rotate. Plus and minus zoom."></div>
-<div class="mode"><button id="photos" aria-pressed="true">Photos</button><button id="spin" aria-pressed="false">3D view</button></div>
 <span id="number">01 / 05</span>
-<div id="controls" hidden><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="motion" aria-label="Pause rotation">Ⅱ</button><button id="reset" aria-label="Reset view">↺</button></div>
 <div class="slides"><button id="prev" aria-label="Previous view">←</button><span id="caption" aria-live="polite">Three-car pack</span><button id="next" aria-label="Next view">→</button></div>
 </div>
 <div id="thumbs" aria-label="Product photos"></div>
-<p id="help" hidden>Drag to rotate · Pinch to zoom · Flick to switch cars. Models are illustrative.</p>
 </div>
 <div class="info"><div class="eyebrow"><i></i> THE GARAGE &nbsp; / &nbsp; 01</div>
 <h1>Metal toy cars<span>.</span></h1>
@@ -49,7 +89,9 @@
 <p class="notice">Use sample details. No payment or order will be sent.</p>
 <h3>01 &nbsp; Store policies</h3>
 <button type="button" class="outline" id="read">Read policies · v2 ↗</button>
-<label class="check"><input type="checkbox" required id="agree">I accept the store policies and consent to preparing a WhatsApp draft with my details.</label>
+<label class="check"><input type="checkbox" required id="agree"><span>I accept the store policies and consent to preparing a WhatsApp draft with my details.</span>
+<svg class="tap" aria-hidden="true" viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<circle class="ripple" cx="15" cy="12" r="9"/><path fill="#fff9ef" d="M12 30V12a3 3 0 0 1 6 0v10a3 3 0 0 1 6 0v2a3 3 0 0 1 6 0v2a3 3 0 0 1 6 0v7q0 6-5 11H16L5 31q-2-5 3-4z"/></svg></label>
 <div id="saved" role="status"></div>
 <fieldset id="fields" hidden disabled>
 <h3>02 &nbsp; Delivery address</h3>
@@ -73,4 +115,124 @@
 </fieldset></form></dialog>
 <dialog id="policy" aria-label="Store policies"><div class="top"><h2>Policies · v2</h2><button class="close" aria-label="Close policies">×</button></div><div id="copy"></div><button class="primary" id="accept">Accept policies</button></dialog>
 <dialog id="review" aria-label="Review preview"><div class="top"><h2>Review your cars</h2><button class="close" aria-label="Close review">×</button></div><p>Private preview only. Photos stay on this device.</p><form id="feedback"><label>Rating<select required id="stars"><option value="">Choose stars</option><option>★★★★★</option><option>★★★★</option><option>★★★</option><option>★★</option><option>★</option></select></label><label>Your experience<textarea id="notes" maxlength="500" required></textarea></label><label>Add photo<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label><img id="photo" alt=""><button class="primary">Preview review</button></form><pre hidden id="summary"></pre></dialog>
-</body></html>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const gallery=[
+ ['trio','Three-car pack 01','Black, green and orange cars in a three-car box'],
+ ['race','Three-car pack 02','Red, black and blue cars in a three-car box'],
+ ['sun','Single · Roadster','Yellow roadster in a single pack'],
+ ['fire','Single · Racer','Orange racing car in a single pack'],
+ ['truck','Single · Pickup','Lime green toy pickup in a single pack']
+];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const contact=text=>'https://wa.me/919370054439?text='+encodeURIComponent(text);
+$('contact').href=contact('Hi ChunoBox, I have a question about your toy cars.');
+
+let photo=0;
+const hero=$('hero');
+function show(n){
+ photo=(n+gallery.length)%gallery.length;
+ const [src,caption,alt]=gallery[photo];
+ hero.src=src+'.webp';hero.alt=alt;
+ $('number').textContent='0'+(photo+1)+' / 0'+gallery.length;
+ $('caption').textContent=caption;
+ [...$('thumbs').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===photo));
+ $('single').href=contact('Hi ChunoBox, could we discuss one metal toy car? '+(photo>=2?'Design reference: '+caption:'Please share single-car options and prices.'));
+ if(!reduced)hero.animate([{opacity:.65,transform:'scale(1.015)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'});
+}
+gallery.forEach(([src,label],i)=>{
+ const b=document.createElement('button'),im=new Image();im.src=src+'.webp';im.alt=label;b.append(im);b.onclick=()=>show(i);$('thumbs').append(b)
+});
+$('prev').onclick=()=>show(photo-1);$('next').onclick=()=>show(photo+1);
+let start;
+hero.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;hero.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY]};
+hero.onpointercancel=()=>start=null;
+hero.onpointerup=e=>{
+ if(!start||!e.isPrimary)return;
+ const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
+ if(Math.abs(dx)>Math.max(40,Math.abs(dy)*1.5))show(photo+(dx<0?1:-1));
+};
+show(0);
+const form=$('checkout'),order=$('order'),agree=$('agree'),draft=$('draft'),policy=$('policy'),qty=$('qty');
+const key='chunobox.car-policies.v2',unitPrice=549;
+for(let i=1;i<=10;i++)qty.add(new Option(i,i));
+'Andaman and Nicobar Islands|Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chandigarh|Chhattisgarh|Dadra and Nagar Haveli and Daman and Diu|Delhi|Goa|Gujarat|Haryana|Himachal Pradesh|Jammu and Kashmir|Jharkhand|Karnataka|Kerala|Ladakh|Lakshadweep|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Puducherry|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal'.split('|').forEach(s=>$('region').add(new Option(s,s)));
+$('copy').innerHTML=$('terms').innerHTML;
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+let stamp='',locationPin='',requestId=0;
+function clearDraft(){
+ draft.hidden=true;draft.textContent='';
+ $('total').textContent=qty.value*3+' cars · ₹'+(qty.value*unitPrice).toLocaleString('en-IN')+' + delivery';
+}
+function resetLocation(){
+ requestId++;locationPin='';$('remove').hidden=true;$('locate').disabled=false;
+ $('geo').textContent='Optional GPS pin. Please also enter your street address.';clearDraft()
+}
+function clearPrivate(){
+ $('fields').disabled=$('fields').hidden=true;
+ $('fields').querySelectorAll('input,select').forEach(el=>{if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});
+ resetLocation();stamp='';
+}
+function consent(){
+ clearDraft();
+ if(agree.checked){
+ stamp=new Date().toISOString();
+ $('fields').hidden=$('fields').disabled=false;
+ }else clearPrivate();
+ try{
+ if(stamp)localStorage.setItem(key,JSON.stringify({version:2,acceptedAt:stamp}));
+ else localStorage.removeItem(key);
+ $('saved').textContent=stamp?'Accepted · saved in this browser':'Consent removed.';
+ }catch{$('saved').textContent='Storage unavailable. Only this session will be updated.'}
+}
+agree.onchange=consent;
+$('read').onclick=()=>{policy.showModal();policy.scrollTop=0};
+$('accept').onclick=()=>{agree.checked=true;consent();policy.close();$('buyer').focus({preventScroll:true});$('fields').querySelector('h3').scrollIntoView({block:'start'})};
+function openOrder(){
+ form.reset();clearPrivate();$('saved').textContent='';
+ $('choice').textContent=photo>1?'Assorted pack':'Pack 0'+(photo+1)+' preferred';
+ try{let old=JSON.parse(localStorage.getItem(key));if(old?.acceptedAt)$('saved').textContent='Last accepted '+old.acceptedAt.slice(0,10)+'. Confirm again for this draft.'}catch{}
+ order.showModal();order.scrollTop=0
+}
+document.querySelectorAll('.open').forEach(b=>b.onclick=openOrder);
+order.onclose=()=>{form.reset();clearPrivate()};
+$('remove').onclick=resetLocation;
+$('locate').onclick=()=>{
+ if(!agree.checked||!order.open)return;
+ resetLocation();const id=requestId;
+ $('geo').textContent='Finding your location…';$('locate').disabled=true;$('remove').hidden=false;
+ const current=()=>id===requestId&&agree.checked&&order.open;
+ function error(){if(!current())return;resetLocation();$('geo').textContent='Location unavailable. Continue with your typed address.'}
+ if(!navigator.geolocation){error();return}
+ navigator.geolocation.getCurrentPosition(({coords:c})=>{
+ if(!current())return;
+ locationPin=c.latitude.toFixed(5)+','+c.longitude.toFixed(5);
+ $('geo').textContent='GPS pin added · '+locationPin+' (±'+Math.ceil(c.accuracy)+' m)';
+ $('locate').disabled=false;clearDraft()
+ },error,{timeout:12000,maximumAge:0,enableHighAccuracy:true})
+};
+form.oninput=e=>{
+ if(['mobile','pin'].includes(e.target.id))e.target.value=e.target.value.replace(/\D/g,'');
+ clearDraft()
+};
+form.onsubmit=e=>{
+ e.preventDefault();if(!agree.checked||!stamp||!form.reportValidity())return;
+ const val=id=>$(id).value.trim();
+ draft.textContent=['ChunoBox · Metal toy cars',qty.value+' pack(s) of 3 · '+$('choice').textContent,$('total').textContent,
+ 'Delivery request: '+val('speed')+' · No COD',val('buyer')+' · +91 '+val('mobile'),
+ val('kind')+' address: '+['house','street','landmark','city','region','pin'].map(val).filter(Boolean).join(', '),
+ locationPin?'GPS: https://maps.google.com/?q='+locationPin:'',
+ 'Policies v2 accepted '+stamp,'Please confirm the pack, MRP, availability and delivery fee.'].filter(Boolean).join('\n');
+ draft.hidden=false;draft.scrollIntoView({block:'nearest'})
+};
+$('write').onclick=()=>$('review').showModal();
+let blob;
+$('file').onchange=()=>{
+ URL.revokeObjectURL(blob);$('photo').removeAttribute('src');let f=$('file').files[0];if(!f)return;
+ if(f.size>5000000||!/^image\/(jpeg|png|webp)$/.test(f.type)){$('file').value='';alert('Choose a JPEG, PNG or WebP up to 5 MB.');return}
+ $('photo').src=blob=URL.createObjectURL(f)
+};
+$('feedback').onsubmit=e=>{e.preventDefault();$('summary').hidden=false;$('summary').textContent=$('stars').value+'\n'+$('notes').value};
+$('review').onclose=()=>{$('feedback').reset();$('file').onchange();$('summary').textContent='';$('summary').hidden=true};
+
+</script></body></html>
