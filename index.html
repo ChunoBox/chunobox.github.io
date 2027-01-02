@@ -48,27 +48,34 @@ fieldset{border:0;padding:0;margin:0;min-width:0}label{font-size:14px;font-weigh
 dialog[open]{animation:appear .28s ease-out}
 @keyframes appear{from{opacity:.25;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.tap{display:none}}
-</style><link rel="preload" as="image" href="trio.webp">
-</head>
+ 
+.art{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(145deg,#ffe6b4,#ff8844);aspect-ratio:1;isolation:isolate}
+.art b{position:absolute;top:0;left:4%;font:italic 1000 min(18vw,231px)/1 Arial;color:#fff8;letter-spacing:-.09em}
+.art i{position:absolute;aspect-ratio:4/3;width:65%;left:0;top:6%;background:url(angles0.webp) 0 0/600% 400% no-repeat}
+.art i:nth-of-type(2){background-image:url(angles1.webp);top:26%;left:36%;transform:scaleX(-1)}
+.art i:nth-of-type(3){background-image:url(angles2.webp);top:46%;left:1%}
+.art small{position:absolute;bottom:3%;right:4%;font-weight:bold;font-size:11px}
+.price strong{font-size:38px;letter-spacing:-2px}.price{flex-wrap:wrap;gap:10px}.price del{color:#666}
+.deal,#bill{background:#fff6e9;border:1px dashed #cc874a;padding:14px;border-radius:12px;font-size:14px;margin:12px 0}
+#bill{white-space:pre-line;line-height:1.9;font-weight:700}
+#actions a{display:block;text-align:center;margin:10px 0}
+#apply{margin:0}.pair input{min-width:0}
+@media(max-width:800px){.art b{font-size:min(36vw,205px)}.art{aspect-ratio:1.12}.art small{background:#fffc;padding:3px 6px;border-radius:8px}}
+</style><script src="offer.js"></script></head>
 <body><div class="glow" aria-hidden="true"></div>
 <header class="bar"><a class="brand" href="./"><span></span>ChunoBox</a><nav><a href="#policies">Policies</a><a href="#support">Contact ↗</a></nav></header>
 <main>
 <section class="product">
-<div class="gallery">
-<div class="stage" id="stage">
-<img id="hero" src="trio.webp" alt="Box with three toy cars" draggable="false">
-<span id="number">01 / 05</span>
-<div class="slides"><button id="prev" aria-label="Previous view">←</button><span id="caption" aria-live="polite">Three-car pack</span><button id="next" aria-label="Next view">→</button></div>
-</div>
-<div id="thumbs" aria-label="Product photos"></div>
-</div>
+<div class="gallery art" role="img" aria-label="Three illustrative metal toy cars">
+<b>TRIO</b><i></i><i></i><i></i><small>Illustration · Designs may vary</small></div>
 <div class="info"><div class="eyebrow"><i></i> THE GARAGE &nbsp; / &nbsp; 01</div>
 <h1>Metal toy cars<span>.</span></h1>
-<div class="price"><b>Pack of 3</b><span>₹549 <small>preview</small></span></div>
-<p>Three cars in one box. Browse the packs first, then take a closer look at individual designs. Assortments may vary.</p>
+<div class="price"><strong>₹549</strong><del id="old" hidden></del><b>Pack of 3</b> Preview</div>
+<div id="deal" class="deal" hidden></div><p id="clock" hidden></p>
+<p>Three metal cars in one pack. Confirm designs and delivery costs before buying.</p>
 <div class="lines"><div><b>In the box</b>3 metal-body cars</div><div><b>Delivery estimate</b>3 or 7 days</div><div><b>Payment</b>No cash on delivery</div></div>
 <button class="primary open">Preview order <span>↗</span></button>
-<p class="notice">Demo only. The photographed 3-pack shows ₹350 MRP. The proposed ₹549 price is under review. Orders are paused.</p>
+<p class="notice">Demo only. Price and availability are under review. Orders are paused.</p>
 <a id="single" class="contact">Looking for a single car? Ask on WhatsApp ↗</a>
 </div></section>
 <section class="block" id="reviews"><div><div class="eyebrow">COLLECTOR NOTES</div><h2>Reviews</h2><p>No published ratings yet.</p></div><button class="outline" id="write">Preview a review ↗</button></section>
@@ -77,101 +84,92 @@ dialog[open]{animation:appear .28s ease-out}
 <details><summary>Pack, payment & delivery</summary><p>Each pack contains three cars. Single cars are by enquiry only. Confirm designs, age guidance, stock and final price before purchase. No COD. Standard (7 days) and express (3 days) are preferences, subject to serviceability. We confirm the charge for your PIN code and delivery estimate on WhatsApp. This preview accepts no payment or order.</p></details>
 <details><summary>Protective packing & damage</summary><p>We plan to pack items securely and record a packing video. If a delivery is damaged or incorrect, keep the packaging and contact us with the order reference and photos if available.</p></details>
 <details><summary>Cancellation, returns & refunds</summary><p>Ask about cancellation before dispatch. Contact us before returning an item. You may need to advance return postage where permitted. If inspection shows the correct product is intact, a change-of-mind return may be declined and previously agreed return and re-delivery charges may apply. Your rights to remedies for defective, damaged or misdescribed goods remain protected.</p></details>
-<details><summary>Privacy, location & consent</summary><p>This browser stores only the latest acceptance time and policy version. Untick to remove. Address and phone are used for the draft and cleared from the form on close. Location is optional. If you tap Use current location and grant permission, a GPS pin is added to the draft. Remove it anytime. No address lookup service receives your coordinates. Reviews are private previews. WhatsApp enquiry links open a draft for you to review and send manually.</p></details>
+<details><summary>Privacy, location & consent</summary><p>This browser stores only the latest acceptance time and policy version. Untick to remove. Address and phone are used for the draft and cleared from the form on close. Location is optional. If you tap Use current location and grant permission, a GPS pin is added to the draft. Remove it anytime. For address suggestions, rounded coordinates are sent to Photon by Komoot. Verify all suggestions. Opening a draft shares its contents with WhatsApp or your email app. Reviews are private previews. WhatsApp enquiry links open a draft for you to review and send manually.</p></details>
 </div></section>
 </main>
-<footer id="support"><b>ChunoBox</b><a id="contact">WhatsApp ↗</a><a href="https://www.instagram.com/chunobox/">Instagram ↗</a><a href="https://www.youtube.com/@ChunoBoxShop">YouTube ↗</a></footer>
+<footer id="support"><b>ChunoBox</b><a href="mailto:workbhavesh2007@gmail.com">Email ↗</a><a id="contact">WhatsApp ↗</a><a href="https://www.instagram.com/chunobox/">Instagram ↗</a><a href="https://www.youtube.com/@ChunoBoxShop">YouTube ↗</a></footer>
 <div id="dock"><div><b>Pack of 3</b><br>₹549 preview</div><button class="primary open">Preview order ↗</button></div>
 <dialog id="order" aria-labelledby="orderTitle">
 <div class="top"><h2 id="orderTitle">Order preview</h2><button class="close" aria-label="Close">×</button></div>
 <form id="checkout" autocomplete="off">
-<div class="summary"><img src="trio.webp" alt=""><div><b>Metal cars · Pack of 3</b><div id="choice"></div><div id="total" aria-live="polite"></div></div><label>Packs<select id="qty"></select></label></div>
-<p class="notice">Use sample details. No payment or order will be sent.</p>
+<div class="summary"><div><b>Metal cars · Pack of 3</b><div id="choice"></div><div id="total" aria-live="polite"></div></div><label>Packs<select id="qty"></select></label></div>
+<p class="notice">Use sample details. Sending an enquiry is optional. No payment or order is placed.</p>
 <h3>01 &nbsp; Store policies</h3>
-<button type="button" class="outline" id="read">Read policies · v2 ↗</button>
-<label class="check"><input type="checkbox" required id="agree"><span>I accept the store policies and consent to preparing a WhatsApp draft with my details.</span>
+<button type="button" class="outline" id="read">Read policies · v3 ↗</button>
+<label class="check"><input type="checkbox" required id="agree"><span>I accept the store policies and consent to preparing WhatsApp and email drafts with my details.</span>
 <svg class="tap" aria-hidden="true" viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
-<circle class="ripple" cx="15" cy="12" r="9"/><path fill="#fff9ef" d="M12 30V12a3 3 0 0 1 6 0v10a3 3 0 0 1 6 0v2a3 3 0 0 1 6 0v2a3 3 0 0 1 6 0v7q0 6-5 11H16L5 31q-2-5 3-4z"/></svg></label>
+<circle class="ripple" cx="15" cy="12" r="9"/><path fill="#fff9ef" d="M12 30V12a3 3 0 0 1 6 0v10a3 3 0 0 1 6 0v3a3 3 0 0 1 6 0v3a3 3 0 0 1 6 0v7q0 6-5 11H16L5 31q-2-5 3-4z"/></svg></label>
 <div id="saved" role="status"></div>
 <fieldset id="fields" hidden disabled>
 <h3>02 &nbsp; Delivery address</h3>
 <label>Full name<input required id="buyer" maxlength="70" pattern=".*\S.*"></label>
 <label>Mobile number (+91)<input id="mobile" type="tel" inputmode="numeric" maxlength="10" required pattern="[6-9][0-9]{9}" title="Enter 10 digits starting with 6, 7, 8 or 9" placeholder="10 digits"></label>
-<label>Address type<select id="kind"><option>Home</option><option>Work</option><option>Other</option></select></label>
-<label>Flat, house number or building<input id="house" required maxlength="100" pattern=".*\S.*"></label>
-<label>Street, area or locality<input id="street" required maxlength="120" pattern=".*\S.*"></label>
-<label>Landmark (optional)<input id="landmark" maxlength="80"></label>
+<label>Home address<textarea id="house" rows="2" maxlength="180" required placeholder="Your complete home address"></textarea></label>
+<button type="button" class="outline" id="locate">⌖ Use current location</button><button type="button" id="remove" hidden>Remove GPS</button>
+<div id="geo" role="status"></div><p class="notice">Optional. Sends approximate coordinates to Photon by Komoot for address suggestions. Verify your house number and PIN. Map data © OpenStreetMap contributors.</p>
+<label>Nearby landmark (optional)<input id="landmark" placeholder="Nearby shop, school or temple" maxlength="100"></label>
 <div class="pair"><label>City / town<input id="city" required maxlength="60" pattern=".*\S.*"></label>
 <label>PIN code<input required id="pin" maxlength="6" inputmode="numeric" pattern="[1-9][0-9]{5}" placeholder="6 digits" title="Enter a 6-digit Indian PIN code starting with 1–9"></label></div>
 <label>State / union territory<select id="region" required><option value="">Choose state</option></select></label>
-<button type="button" class="outline" id="locate">⌖ &nbsp; Use current location</button>
-<button type="button" id="remove" hidden>Remove pin</button>
-<div role="status" id="geo">Optional GPS pin. Please also enter your street address.</div>
 <h3>03 &nbsp; Delivery preference</h3>
 <label>Estimated time<select id="speed"><option>Standard · 7 days</option><option>Express · 3 days</option></select></label>
 <p class="notice">No COD. Delivery charges and availability for your PIN code are confirmed on WhatsApp.</p>
-<button class="primary green">Preview WhatsApp draft →</button>
-<pre hidden id="draft" aria-live="polite"></pre>
+<h3>04 &nbsp; Price summary</h3>
+<div id="couponBlock"><label for="coupon">Coupon code (optional)</label><div class="pair"><input id="coupon" maxlength="40" placeholder="Enter code"><button id="apply" type="button" class="outline">Apply</button></div><small id="status" role="status"></small></div>
+<div id="bill" aria-live="polite"></div>
+<button class="primary green">Review enquiry →</button>
+<pre hidden id="draft" aria-live="polite"></pre><div id="actions" hidden><p>Open each draft separately and tap Send in the app. No automatic copy is sent.</p><a id="wa" class="primary green" rel="noreferrer" target="_blank">Open WhatsApp draft ↗</a><a id="mail" class="outline">Open email draft ↗</a></div>
 </fieldset></form></dialog>
-<dialog id="policy" aria-label="Store policies"><div class="top"><h2>Policies · v2</h2><button class="close" aria-label="Close policies">×</button></div><div id="copy"></div><button class="primary" id="accept">Accept policies</button></dialog>
+<dialog id="policy" aria-label="Store policies"><div class="top"><h2>Policies · v3</h2><button class="close" aria-label="Close policies">×</button></div><div id="copy"></div><button class="primary" id="accept">Accept policies</button></dialog>
 <dialog id="review" aria-label="Review preview"><div class="top"><h2>Review your cars</h2><button class="close" aria-label="Close review">×</button></div><p>Private preview only. Photos stay on this device.</p><form id="feedback"><label>Rating<select required id="stars"><option value="">Choose stars</option><option>★★★★★</option><option>★★★★</option><option>★★★</option><option>★★</option><option>★</option></select></label><label>Your experience<textarea id="notes" maxlength="500" required></textarea></label><label>Add photo<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label><img id="photo" alt=""><button class="primary">Preview review</button></form><pre hidden id="summary"></pre></dialog>
 <script>'use strict';
 const $=id=>document.getElementById(id);
-const gallery=[
- ['trio','Three-car pack 01','Black, green and orange cars in a three-car box'],
- ['race','Three-car pack 02','Red, black and blue cars in a three-car box'],
- ['sun','Single · Roadster','Yellow roadster in a single pack'],
- ['fire','Single · Racer','Orange racing car in a single pack'],
- ['truck','Single · Pickup','Lime green toy pickup in a single pack']
-];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const contact=text=>'https://wa.me/919370054439?text='+encodeURIComponent(text);
 $('contact').href=contact('Hi ChunoBox, I have a question about your toy cars.');
-
-let photo=0;
-const hero=$('hero');
-function show(n){
- photo=(n+gallery.length)%gallery.length;
- const [src,caption,alt]=gallery[photo];
- hero.src=src+'.webp';hero.alt=alt;
- $('number').textContent='0'+(photo+1)+' / 0'+gallery.length;
- $('caption').textContent=caption;
- [...$('thumbs').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===photo));
- $('single').href=contact('Hi ChunoBox, could we discuss one metal toy car? '+(photo>=2?'Design reference: '+caption:'Please share single-car options and prices.'));
- if(!reduced)hero.animate([{opacity:.65,transform:'scale(1.015)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'});
-}
-gallery.forEach(([src,label],i)=>{
- const b=document.createElement('button'),im=new Image();im.src=src+'.webp';im.alt=label;b.append(im);b.onclick=()=>show(i);$('thumbs').append(b)
-});
-$('prev').onclick=()=>show(photo-1);$('next').onclick=()=>show(photo+1);
-let start;
-hero.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;hero.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY]};
-hero.onpointercancel=()=>start=null;
-hero.onpointerup=e=>{
- if(!start||!e.isPrimary)return;
- const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
- if(Math.abs(dx)>Math.max(40,Math.abs(dy)*1.5))show(photo+(dx<0?1:-1));
-};
-show(0);
+$('single').href=contact('Hi ChunoBox, please share single-car options and prices.');
 const form=$('checkout'),order=$('order'),agree=$('agree'),draft=$('draft'),policy=$('policy'),qty=$('qty');
-const key='chunobox.car-policies.v2',unitPrice=549;
+const key='chunobox.car-policies.v3',unitPrice=549;
 for(let i=1;i<=10;i++)qty.add(new Option(i,i));
 'Andaman and Nicobar Islands|Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chandigarh|Chhattisgarh|Dadra and Nagar Haveli and Daman and Diu|Delhi|Goa|Gujarat|Haryana|Himachal Pradesh|Jammu and Kashmir|Jharkhand|Karnataka|Kerala|Ladakh|Lakshadweep|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Puducherry|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal'.split('|').forEach(s=>$('region').add(new Option(s,s)));
 $('copy').innerHTML=$('terms').innerHTML;
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 let stamp='',locationPin='',requestId=0;
+const offer=window.offer||{},money=n=>'₹'+(n/100).toLocaleString('en-IN',{minimumFractionDigits:n%100?2:0});
+let applied=false;
+const active=()=>offer.code&&offer.percent>0&&offer.percent<=100&&(!offer.endsAt||Date.parse(offer.endsAt)>Date.now());
 function clearDraft(){
- draft.hidden=true;draft.textContent='';
- $('total').textContent=qty.value*3+' cars · ₹'+(qty.value*unitPrice).toLocaleString('en-IN')+' + delivery';
+ draft.hidden=$('actions').hidden=true;draft.textContent='';
+ for(const a of [$('wa'),$('mail')])a.removeAttribute('href');
+ if(!active())applied=false;
+ const sum=qty.value*unitPrice*100,off=applied?Math.round(sum*offer.percent/100):0;
+ $('total').textContent=qty.value*3+' cars · '+money(sum-off)+' + delivery';
+ $('bill').textContent=['Subtotal · '+money(sum),applied?'Coupon '+offer.code+' ('+offer.percent+'% off) · −'+money(off):'Coupon · None','Delivery · Quoted separately','Total before delivery · '+money(sum-off)].join('\n');
+ $('apply').textContent=applied?'Remove':'Apply';
 }
+function promos(){
+ $('deal').hidden=$('couponBlock').hidden=!active();
+ if(active())$('deal').textContent=offer.code+' · '+offer.percent+'% off · '+money(54900-Math.round(549*offer.percent))+' per pack with code';
+ if(offer.previousPrice>unitPrice){$('old').hidden=false;$('old').textContent='₹'+offer.previousPrice}
+ $('clock').hidden=!offer.endsAt||!active();
+ if(!$('clock').hidden){let sec=Math.ceil((Date.parse(offer.endsAt)-Date.now())/1000);$('clock').textContent='Coupon ends in '+Math.floor(sec/3600)+'h '+Math.floor(sec/60%60)+'m '+sec%60+'s'}
+ if(applied&&!active()){clearDraft();$('status').textContent='Expired'}
+}
+promos();if(offer.endsAt)setInterval(promos,1000);
+$('apply').onclick=()=>{
+ if(applied){applied=false;$('coupon').value='';$('status').textContent='Coupon removed.'}
+ else{applied=!!active()&&$('coupon').value.trim().toUpperCase()===offer.code.toUpperCase();$('status').textContent=applied?'Applied · '+offer.percent+'% off':'Code not valid. You can continue without it.'}
+ clearDraft()
+};
+$('coupon').oninput=()=>{applied=false;$('status').textContent=''};
+$('coupon').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('apply').click()}};
 function resetLocation(){
  requestId++;locationPin='';$('remove').hidden=true;$('locate').disabled=false;
- $('geo').textContent='Optional GPS pin. Please also enter your street address.';clearDraft()
+ $('geo').textContent='';clearDraft()
 }
 function clearPrivate(){
  $('fields').disabled=$('fields').hidden=true;
- $('fields').querySelectorAll('input,select').forEach(el=>{if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});
- resetLocation();stamp='';
+ $('fields').querySelectorAll('input,select,textarea').forEach(el=>{if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});
+ applied=false;$('status').textContent='';resetLocation();stamp='';
 }
 function consent(){
  clearDraft();
@@ -190,7 +188,7 @@ $('read').onclick=()=>{policy.showModal();policy.scrollTop=0};
 $('accept').onclick=()=>{agree.checked=true;consent();policy.close();$('buyer').focus({preventScroll:true});$('fields').querySelector('h3').scrollIntoView({block:'start'})};
 function openOrder(){
  form.reset();clearPrivate();$('saved').textContent='';
- $('choice').textContent=photo>1?'Assorted pack':'Pack 0'+(photo+1)+' preferred';
+ $('choice').textContent='Assorted pack';
  try{let old=JSON.parse(localStorage.getItem(key));if(old?.acceptedAt)$('saved').textContent='Last accepted '+old.acceptedAt.slice(0,10)+'. Confirm again for this draft.'}catch{}
  order.showModal();order.scrollTop=0
 }
@@ -204,11 +202,26 @@ $('locate').onclick=()=>{
  const current=()=>id===requestId&&agree.checked&&order.open;
  function error(){if(!current())return;resetLocation();$('geo').textContent='Location unavailable. Continue with your typed address.'}
  if(!navigator.geolocation){error();return}
- navigator.geolocation.getCurrentPosition(({coords:c})=>{
+ navigator.geolocation.getCurrentPosition(async ({coords:c})=>{
  if(!current())return;
  locationPin=c.latitude.toFixed(5)+','+c.longitude.toFixed(5);
- $('geo').textContent='GPS pin added · '+locationPin+' (±'+Math.ceil(c.accuracy)+' m)';
- $('locate').disabled=false;clearDraft()
+ clearDraft();$('geo').textContent='GPS added. Checking nearby addresses…';
+ try{
+ const response=await fetch('https://photon.komoot.io/reverse?lat='+c.latitude.toFixed(4)+'&lon='+c.longitude.toFixed(4)+'&limit=8&lang=en',{signal:AbortSignal.timeout(9000),credentials:'omit'});
+ if(!response.ok)throw Error();
+ const rows=(await response.json()).features.map(f=>f.properties).filter(p=>p.countrycode==='IN');
+ if(!current())return;
+ if(!rows.length)throw Error();
+ const pick=(key)=>rows.find(p=>p[key])?.[key]||'';
+ const fill=(id,v)=>{if(v&&!$(id).value)$(id).value=v};
+ fill('house',[pick('street'),pick('district')||pick('locality')].filter(Boolean).join(', '));
+ fill('city',pick('city')||pick('town')||pick('village')||pick('county'));
+ fill('region',pick('state').replace('NCT of Delhi','Delhi'));
+ if(/^[1-9][0-9]{5}$/.test(pick('postcode')))fill('pin',pick('postcode'));
+ fill('landmark',rows.find(p=>p.name&&['amenity','shop','tourism','leisure'].includes(p.osm_key))?.name);
+ $('geo').textContent='GPS added. Check suggestions and complete any missing details.';clearDraft()
+ }catch{if(current())$('geo').textContent='GPS added. Address lookup unavailable. Please fill in the address manually.'}
+ if(current())$('locate').disabled=false;
  },error,{timeout:12000,maximumAge:0,enableHighAccuracy:true})
 };
 form.oninput=e=>{
@@ -218,12 +231,18 @@ form.oninput=e=>{
 form.onsubmit=e=>{
  e.preventDefault();if(!agree.checked||!stamp||!form.reportValidity())return;
  const val=id=>$(id).value.trim();
- draft.textContent=['ChunoBox · Metal toy cars',qty.value+' pack(s) of 3 · '+$('choice').textContent,$('total').textContent,
+ if(!val('house')){$('house').focus();return}
+ if(applied&&!active()){promos();return}
+ if(!applied&&active()&&val('coupon').toUpperCase()===offer.code.toUpperCase())$('apply').click();
+ draft.textContent=['ChunoBox · Price and availability enquiry (preview)',qty.value+' pack(s) of 3 · '+$('choice').textContent,$('bill').textContent,
  'Delivery request: '+val('speed')+' · No COD',val('buyer')+' · +91 '+val('mobile'),
- val('kind')+' address: '+['house','street','landmark','city','region','pin'].map(val).filter(Boolean).join(', '),
+ 'Home: '+['house','city','region','pin'].map(val).join(', '),val('landmark')?'Landmark: '+val('landmark'):'',
  locationPin?'GPS: https://maps.google.com/?q='+locationPin:'',
- 'Policies v2 accepted '+stamp,'Please confirm the pack, MRP, availability and delivery fee.'].filter(Boolean).join('\n');
- draft.hidden=false;draft.scrollIntoView({block:'nearest'})
+ 'Policies v3 accepted '+stamp,'Please confirm the pack, MRP, availability and delivery fee.'].filter(Boolean).join('\n');
+ const text=draft.textContent;
+ $('wa').href=contact(text);
+ $('mail').href='mailto:workbhavesh2007@gmail.com?subject=ChunoBox%20pack%20enquiry&body='+encodeURIComponent(text);
+ draft.hidden=$('actions').hidden=false;draft.scrollIntoView({block:'center'})
 };
 $('write').onclick=()=>$('review').showModal();
 let blob;
